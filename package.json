@@ -1,0 +1,25 @@
+{
+  "name": "open-source-toolkit",
+  "version": "0.1.0",
+  "description": "Free, MIT-licensed, client-side Developer Productivity Toolkit with JSON, Base64, URL, text diff, UUID tools, and developer documentation.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/252gurtejsingh-ai/open-source-toolkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/252gurtejsingh-ai/open-source-toolkit/issues"
+  },
+  "homepage": "https://github.com/252gurtejsingh-ai/open-source-toolkit#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "start": "node scripts/dev-server.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "check": "node scripts/check.js"
+  }
+}

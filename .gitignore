@@ -1,0 +1,28 @@
+# Dependencies (kept empty in this zero-dependency project, included as a safety net)
+node_modules/
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Logs and debug output
+*.log
+npm-debug.log*
+
+# Test coverage and temporary files
+coverage/
+tmp/
+.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor and IDE folders
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

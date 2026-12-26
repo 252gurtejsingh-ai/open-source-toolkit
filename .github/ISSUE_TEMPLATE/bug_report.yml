@@ -1,0 +1,54 @@
+name: Bug Report
+description: Report incorrect behavior, errors, accessibility problems, or layout issues.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please do **not** paste real secrets, API keys, or private data into sample inputs.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected tool or area
+      options:
+        - JSON Formatter & Validator
+        - Base64 Encoder & Decoder
+        - URL Encoder & Decoder
+        - Text Compare
+        - UUID Generator & Validator
+        - Developer Documentation
+        - Theme / Layout / Accessibility
+        - Tests / CI / Tooling
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Briefly describe the bug you encountered.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the JSON Formatter
+        2. Paste ...
+        3. Click Format
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, version, OS, and active theme (light/dark).
+      placeholder: "e.g. Firefox 132, Ubuntu 24.04, dark theme"

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Free, MIT-licensed, client-side Developer Productivity Toolkit featuring a JSON formatter and validator, Base64 encoder/decoder, URL encoder/decoder, text diff tool, UUID generator, and searchable developer docs."
+  />
+  <meta name="theme-color" content="#f7f6f3" id="meta-theme-color" />
+  <title>open-source-toolkit — Developer Productivity Toolkit</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6M18 8l-4 16' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ost-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : prefersDark ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#111317' : '#f7f6f3');
+        }
+      } catch (e) {
+        // Fallback silently to default light theme if storage is blocked.
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/layout.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          id="menu-toggle"
+          class="btn btn-ghost btn-icon mobile-only"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        ></button>
+
+        <a class="brand" href="#/" id="brand-link">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">open-source-toolkit</span>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <span class="privacy-note" title="All data is processed locally in your browser.">
+          Local-only · MIT
+        </span>
+
+        <button
+          id="theme-toggle"
+          class="btn btn-secondary btn-sm theme-toggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+        ></button>
+
+        <a
+          class="btn btn-ghost btn-icon"
+          id="github-link"
+          href="https://github.com/252gurtejsingh-ai/open-source-toolkit"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View source code on GitHub"
+          title="View source on GitHub"
+        ></a>
+      </div>
+    </header>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <nav aria-label="Toolkit navigation">
+        <div class="nav-group">
+          <p class="nav-group-label" id="nav-label-overview">Overview</p>
+          <ul class="nav-list" aria-labelledby="nav-label-overview">
+            <li>
+              <a class="nav-link" href="#/" data-route="/">
+                <span class="nav-icon" data-icon="home" aria-hidden="true"></span>
+                <span>Home</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-label" id="nav-label-tools">Tools</p>
+          <ul class="nav-list" aria-labelledby="nav-label-tools">
+            <li>
+              <a class="nav-link" href="#/json" data-route="/json">
+                <span class="nav-icon" data-icon="braces" aria-hidden="true"></span>
+                <span>JSON Formatter</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/base64" data-route="/base64">
+                <span class="nav-icon" data-icon="binary" aria-hidden="true"></span>
+                <span>Base64 Encoder</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/url" data-route="/url">
+                <span class="nav-icon" data-icon="link" aria-hidden="true"></span>
+                <span>URL Encoder</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/diff" data-route="/diff">
+                <span class="nav-icon" data-icon="diff" aria-hidden="true"></span>
+                <span>Text Compare</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/uuid" data-route="/uuid">
+                <span class="nav-icon" data-icon="fingerprint" aria-hidden="true"></span>
+                <span>UUID Generator</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-label" id="nav-label-reference">Reference</p>
+          <ul class="nav-list" aria-labelledby="nav-label-reference">
+            <li>
+              <a class="nav-link" href="#/docs" data-route="/docs">
+                <span class="nav-icon" data-icon="book" aria-hidden="true"></span>
+                <span>Developer Docs</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-footer-title">Privacy first</p>
+        <p class="sidebar-footer-text">
+          Every tool runs directly in your browser. Nothing is sent to a server.
+        </p>
+        <a
+          class="sidebar-footer-link"
+          href="https://github.com/252gurtejsingh-ai/open-source-toolkit/blob/main/CONTRIBUTING.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Contributing guide →
+        </a>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <div id="view-root" class="view-container"></div>
+    </main>
+  </div>
+
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
